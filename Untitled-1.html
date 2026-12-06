@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b18">
+  <title>EduNova AI | Student Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./Untitled-1.css">
+</head>
+<body>
+
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="logo">✦ EduNova<span>AI</span></div>
+      <p class="muted">Your personal learning command center</p>
+
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="muted">Sign in to continue your learning journey.</p>
+
+      <form id="authForm">
+        <input id="nameInput" type="text" placeholder="Your name" hidden>
+        <input id="emailInput" type="email" placeholder="Email address" required>
+        <input id="passwordInput" type="password" placeholder="Password" required>
+        <button class="primary-btn full" type="submit" id="authButton">Sign in</button>
+      </form>
+
+      <p class="auth-switch">
+        <span id="switchText">New to EduNova?</span>
+        <button id="switchAuth" class="text-btn">Create account</button>
+      </p>
+      <p class="tiny muted">Demo only. Do not use a real password.</p>
+    </div>
+  </div>
+
+  <div id="appScreen" class="app-screen" hidden>
+    <aside class="sidebar">
+      <div class="logo">✦ EduNova<span>AI</span></div>
+
+      <p class="nav-heading">WORKSPACE</p>
+      <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+      <button class="nav-btn" data-page="planner">▦ Study Planner</button>
+      <button class="nav-btn" data-page="assistant">✧ AI Assistant</button>
+
+      <div class="sidebar-bottom">
+        <div class="user-info">
+          <div class="avatar" id="userAvatar">S</div>
+          <div>
+            <strong id="userName">Student</strong>
+            <p class="muted tiny">Student account</p>
+          </div>
+        </div>
+        <button id="logoutButton" class="nav-btn">↪ Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="muted tiny">YOUR LEARNING SPACE</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="status-pill"><span class="status-dot"></span> System active</div>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome-banner">
+          <div>
+            <p class="eyebrow">YOUR NEXT LEVEL STARTS HERE</p>
+            <h1>Keep learning,<br><span id="welcomeName">Student</span>.</h1>
+            <p class="muted">Small steps today. Big achievements tomorrow.</p>
+            <button class="primary-btn" data-go="planner">Open study planner →</button>
+          </div>
+          <div class="banner-symbol">✦</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p class="muted">Total tasks</p>
+            <h2 id="totalTasks">0</h2>
+            <span class="stat-icon">▦</span>
+          </article>
+          <article class="stat-card">
+            <p class="muted">Completed</p>
+            <h2 id="completedTasks">0</h2>
+            <span class="stat-icon">✓</span>
+          </article>
+          <article class="stat-card">
+            <p class="muted">Pending</p>
+            <h2 id="pendingTasks">0</h2>
+            <span class="stat-icon">◷</span>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Today's progress</h3>
+                <p class="muted tiny">Your overall task completion</p>
+              </div>
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-fill"></div>
+            </div>
+            <p class="muted tiny" id="progressMessage">Start by adding your first task.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Quick actions</h3>
+            <div class="quick-actions">
+              <button class="secondary-btn" data-go="planner">＋ Add study task</button>
+              <button class="secondary-btn" data-go="assistant">✧ Ask AI assistant</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Upcoming tasks</h3>
+            <button class="text-btn" data-go="planner">View all →</button>
+          </div>
+          <div id="dashboardTasks" class="task-list"></div>
+        </div>
+      </section>
+
+      <section id="plannerPage" class="page" hidden>
+        <div class="section-intro">
+          <h1>Study Planner</h1>
+          <p class="muted">Organise your goals and stay consistent.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Create a study task</h3>
+          <form id="taskForm" class="task-form">
+            <input id="taskInput" type="text" placeholder="e.g. Complete Physics chapter" required>
+            <select id="subjectInput">
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Mathematics</option>
+              <option>Biology</option>
+              <option>Other</option>
+            </select>
+            <input id="dateInput" type="date" required>
+            <button class="primary-btn" type="submit">＋ Add task</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Your tasks</h3>
+            <select id="filterInput">
+              <option value="all">All tasks</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div id="plannerTasks" class="task-list"></div>
+        </div>
+      </section>
+
+      <section id="assistantPage" class="page" hidden>
+        <div class="section-intro">
+          <h1>AI Study Assistant</h1>
+          <p class="muted">Your learning companion, available anytime.</p>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-header">
+            <div class="assistant-avatar">✦</div>
+            <div>
+              <strong>EduNova Assistant</strong>
+              <p class="muted tiny">Demo assistant</p>
+            </div>
+            <span class="status-dot"></span>
+          </div>
+
+          <div id="chatMessages" class="chat-messages">
+            <div class="message bot-message">
+              Hello! I'm your EduNova study assistant. Ask me about study planning, revision or learning strategies.
+            </div>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" placeholder="Ask something..." required>
+            <button class="primary-btn" type="submit">Send ↑</button>
+          </form>
+          <p class="tiny muted chat-note">This first version uses sample responses, not a live AI model.</p>
+        </div>
+      </section>
+
+      <footer>EduNova AI · Learn smarter. Grow faster.</footer>
+    </main>
+  </div>
+
+  <script src="./Untitled-1.js">defer></script>
+</body>
+</html>
